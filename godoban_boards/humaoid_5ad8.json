@@ -1,0 +1,89 @@
+{
+  "name": "humaoid",
+  "next_id": 10,
+  "tags": [
+    "protagonist",
+    "prototype"
+  ],
+  "epics": [
+    {
+      "id": "epic_6",
+      "title": "IK",
+      "color": "a671c3"
+    },
+    {
+      "id": "epic_8",
+      "title": "rig",
+      "color": "80a0c0"
+    },
+    {
+      "id": "epic_9",
+      "title": "animation",
+      "color": "c08096"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task_1",
+      "title": "basic rig",
+      "description": "",
+      "status": "backlog",
+      "priority": "critical",
+      "epic_id": "epic_8",
+      "due_date": 1795996800,
+      "tags": [],
+      "created_at": 1795951180,
+      "updated_at": 1795952201
+    },
+    {
+      "id": "task_2",
+      "title": "ragdoll",
+      "description": "",
+      "status": "todo",
+      "priority": "medium",
+      "epic_id": "epic_6",
+      "due_date": null,
+      "tags": [],
+      "created_at": 1795951284,
+      "updated_at": 1795952174
+    },
+    {
+      "id": "task_4",
+      "title": "procedural animation",
+      "description": "",
+      "status": "todo",
+      "priority": "medium",
+      "epic_id": "epic_9",
+      "due_date": null,
+      "tags": [],
+      "created_at": 1795951887,
+      "updated_at": 1795952243
+    },
+    {
+      "id": "task_5",
+      "title": "mannequin",
+      "description": "get a maniquen for testing ",
+      "status": "done",
+      "priority": "low",
+      "epic_id": null,
+      "due_date": null,
+      "tags": [],
+      "created_at": 1795951911,
+      "updated_at": 1795951911
+    },
+    {
+      "id": "task_7",
+      "title": "test ik rig of godot",
+      "description": "test all of the ik nodes provided by godot ",
+      "status": "in_progress",
+      "priority": "medium",
+      "epic_id": "epic_6",
+      "due_date": null,
+      "tags": [
+        "prototype"
+      ],
+      "created_at": 1795951974,
+      "updated_at": 1795951974
+    }
+  ]
+}
