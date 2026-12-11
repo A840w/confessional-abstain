@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://dcxmf1wmr1t1r"]
+
+[ext_resource type="Script" uid="uid://dpvr7uw8tlhup" path="res://core/features/player/components/player.gd" id="1_bprdx"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_8lcvq"]
+radius = 0.35
+height = 1.8
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_m5rk3"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nc6mc"]
+albedo_texture = SubResource("NoiseTexture2D_m5rk3")
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_8lcvq"]
+radius = 0.35
+height = 1.8
+
+[node name="player" type="CharacterBody3D" unique_id=1191171405 node_paths=PackedStringArray("head")]
+script = ExtResource("1_bprdx")
+head = NodePath("head")
+
+[node name="player collison" type="CollisionShape3D" parent="." unique_id=1518937593]
+shape = SubResource("CapsuleShape3D_8lcvq")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=392467430]
+material_override = SubResource("StandardMaterial3D_nc6mc")
+mesh = SubResource("CapsuleMesh_8lcvq")
+
+[node name="head" type="Node3D" parent="." unique_id=1522008594]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.98938704, 0)
+
+[node name="Camera3D" type="Camera3D" parent="head" unique_id=558831189]
+physics_interpolation_mode = 1

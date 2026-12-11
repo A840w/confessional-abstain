@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://nrjh8joykyw"]
+
+[ext_resource type="Texture2D" uid="uid://0477m5kk744m" path="res://assets/resources/img/textures/texture_01_blue.png" id="1_4sbmb"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6ux4f"]
+albedo_texture = ExtResource("1_4sbmb")
+
+[node name="confessional" type="Node3D" unique_id=1188585078]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=861584810]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.105835915, 0)
+material_override = SubResource("StandardMaterial3D_6ux4f")
+size = Vector3(10, 0.3, 10)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=676879209]
+transform = Transform3D(0.7947371, 0, 0.60695386, 0, 1, 0, -0.60695386, 0, 0.7947371, 0, -0.26859474, 0)
+material_override = SubResource("StandardMaterial3D_6ux4f")
+size = Vector3(10, 0.3, 10)

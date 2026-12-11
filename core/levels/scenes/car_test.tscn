@@ -1,0 +1,151 @@
+[gd_scene format=3 uid="uid://b0xdrm4iptnm0"]
+
+[ext_resource type="Material" uid="uid://bl2gsia041a8u" path="res://assets/resources/img/materials/texture_04_black.tres" id="1_eahhs"]
+[ext_resource type="Material" uid="uid://2nl28gvjaon0" path="res://assets/resources/img/materials/texture_02_white.tres" id="2_bgooc"]
+[ext_resource type="PackedScene" uid="uid://dcxmf1wmr1t1r" path="res://core/features/player/player.tscn" id="3_eahhs"]
+[ext_resource type="Texture2D" uid="uid://bvpfooet7plbm" path="res://assets/resources/img/textures/bluebrint1m.png" id="4_g3pgf"]
+
+[sub_resource type="PhysicalSkyMaterial" id="PhysicalSkyMaterial_jqg28"]
+
+[sub_resource type="Sky" id="Sky_nc6mc"]
+sky_material = SubResource("PhysicalSkyMaterial_jqg28")
+
+[sub_resource type="Environment" id="Environment_m5rk3"]
+background_mode = 2
+sky = SubResource("Sky_nc6mc")
+tonemap_mode = 3
+adjustment_brightness = 0.53
+adjustment_contrast = 1.25
+
+[sub_resource type="CameraAttributesPhysical" id="CameraAttributesPhysical_nc6mc"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dj02v"]
+albedo_texture = ExtResource("4_g3pgf")
+uv1_offset = Vector3(0, 1, 0)
+uv1_triplanar = true
+
+[node name="CarTest" type="Node3D" unique_id=1135639486]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=157659986]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=393568032]
+environment = SubResource("Environment_m5rk3")
+camera_attributes = SubResource("CameraAttributesPhysical_nc6mc")
+
+[node name="floor" type="CSGBox3D" parent="." unique_id=149366785]
+material_override = ExtResource("1_eahhs")
+use_collision = true
+size = Vector3(400, 1, 400)
+
+[node name="Node3D" type="Node3D" parent="." unique_id=701873549]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Node3D" unique_id=761030817]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.7839355, 200.27467)
+material_override = ExtResource("2_bgooc")
+use_collision = true
+size = Vector3(400, 10.568, 0.5)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Node3D" unique_id=691510125]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.7839355, -200.2454)
+material_override = ExtResource("2_bgooc")
+use_collision = true
+size = Vector3(400, 10.568, 0.5)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Node3D" unique_id=1706817200]
+transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, -4.3711385e-08, -200, 4.784, 0)
+material_override = ExtResource("2_bgooc")
+use_collision = true
+size = Vector3(400, 10.568, 0.5)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Node3D" unique_id=1255616836]
+transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, -4.3711385e-08, 199.94911, 4.784, 0)
+material_override = ExtResource("2_bgooc")
+use_collision = true
+size = Vector3(400, 10.568, 0.5)
+
+[node name="player" parent="." unique_id=1191171405 instance=ExtResource("3_eahhs")]
+transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, -4.3711385e-08, 5.7879143, 1.4616237, 1.3914545)
+
+[node name="maze" type="Node3D" parent="." unique_id=537514792]
+
+[node name="4mwall" type="Node3D" parent="maze" unique_id=438164946]
+
+[node name="4m-wall" type="CSGBox3D" parent="maze/4mwall" unique_id=921872166]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.2570977, 2.5051107, 2.952712)
+material_override = SubResource("StandardMaterial3D_dj02v")
+size = Vector3(8, 4, 0.5)
+
+[node name="Label3D" type="Label3D" parent="maze/4mwall" unique_id=2131962765]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.5180435, 3.856843, -0.78407335)
+double_sided = false
+modulate = Color(1, 0.5019608, 1, 1)
+text = "4M
+↑
+
+↓
+"
+font_size = 64
+outline_size = 3
+
+[node name="4mwall2" type="Node3D" parent="maze" unique_id=1128103821]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7010698, 0, -10.66145)
+
+[node name="4m-wall" type="CSGBox3D" parent="maze/4mwall2" unique_id=1294833876]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.2570977, 2.0037067, -0.60405064)
+material_override = SubResource("StandardMaterial3D_dj02v")
+use_collision = true
+size = Vector3(15.113525, 3, 0.5)
+
+[node name="4m-wall4" type="CSGBox3D" parent="maze/4mwall2" unique_id=384300257]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.233558, 2.0037067, -8.400891)
+material_override = SubResource("StandardMaterial3D_dj02v")
+use_collision = true
+size = Vector3(16.517578, 3, 0.5)
+
+[node name="4m-wall5" type="CSGBox3D" parent="maze/4mwall2" unique_id=1529062390]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.491289, 2.0037067, -5.538085)
+material_override = SubResource("StandardMaterial3D_dj02v")
+use_collision = true
+size = Vector3(13.975586, 3, 0.5)
+
+[node name="4m-wall7" type="CSGBox3D" parent="maze/4mwall2" unique_id=1438179592]
+transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, -4.3711385e-08, 17.246532, 2.0037067, -5.538085)
+material_override = SubResource("StandardMaterial3D_dj02v")
+use_collision = true
+size = Vector3(13.975586, 3, 0.5)
+
+[node name="4m-wall2" type="CSGBox3D" parent="maze/4mwall2" unique_id=294135571]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.7838893, 2.0037067, 0.7512655)
+material_override = SubResource("StandardMaterial3D_dj02v")
+use_collision = true
+size = Vector3(12.402893, 3, 0.5)
+
+[node name="4m-wall3" type="CSGBox3D" parent="maze/4mwall2" unique_id=1919760500]
+transform = Transform3D(-4.371139e-08, 1, -4.371139e-08, 0, -4.371139e-08, -1, -1, -4.371139e-08, 1.9106855e-15, 2.538137, 3.486178, -0.8588114)
+material_override = SubResource("StandardMaterial3D_dj02v")
+use_collision = true
+size = Vector3(15.623047, 3, 0.5)
+
+[node name="4m-wall6" type="CSGBox3D" parent="maze/4mwall2" unique_id=1624501351]
+transform = Transform3D(0.99999994, 0, 0, 0, -4.3711385e-08, -1, 0, 0.99999994, -4.371139e-08, 10.766582, 3.486178, -7.0343084)
+material_override = SubResource("StandardMaterial3D_dj02v")
+use_collision = true
+size = Vector3(13.525879, 3.565918, 0.5)
+
+[node name="Label3D" type="Label3D" parent="maze/4mwall2" unique_id=8638236]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.5180435, 2.8270392, -0.7840738)
+double_sided = false
+modulate = Color(1, 0.5019608, 1, 1)
+text = "3M
+↑
+
+↓
+"
+font_size = 64
+outline_size = 3
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=380350113]
+transform = Transform3D(1, 0, 0, 0, 0.8524101, 0.5228739, 0, -0.5228739, 0.8524101, 5.3334184, 2.731768, -3.7786162)
+spot_attenuation = -4.15

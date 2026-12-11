@@ -2,7 +2,8 @@
 .godot/
 /android/
 /addons/
+assets/resources/img/materials
+assets/resources/img/textures
+assets/resources/fonts
+assets/resources/blender
 /demo/
-/blender/
-/exports/
-/assets/resources/

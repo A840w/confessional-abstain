@@ -1,0 +1,15 @@
+{
+  "current": "humaoid_5ad8",
+  "boards": [
+    {
+      "id": "humaoid_5ad8",
+      "name": "humaoid",
+      "path": "res://godoban_boards/humaoid_5ad8.json"
+    },
+    {
+      "id": "cars_1aff",
+      "name": "cars",
+      "path": "res://godoban_boards/cars_1aff.json"
+    }
+  ]
+}
