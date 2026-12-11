@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://b3bvhk5gkuy4d"]
 
 [ext_resource type="Texture2D" uid="uid://byrjnty27ubrq" path="res://assets/graphics/misc/new2-editd.jpg" id="1_mlp16"]
-[ext_resource type="Script" uid="uid://dnb53tkpt0gyq" path="res://tests/anim_mover.gd" id="1_rr61f"]
 
 [sub_resource type="Animation" id="Animation_m3jpb"]
 length = 0.001
@@ -60,6 +59,20 @@ _data = {
 &"shutter": SubResource("Animation_rr61f")
 }
 
+[sub_resource type="GDScript" id="GDScript_rr61f"]
+script/source = "extends Node
+@export var anim_player: AnimationPlayer
+@export var top_bar: ColorRect
+@export var bottom_bar: ColorRect
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	# top_bar.position.y = 0
+	# bottom_bar.position.y = 0
+	anim_player.play(\"RESET\")
+	await get_tree().create_timer(3.0).timeout
+	anim_player.play(\"shutter\")
+"
+
 [node name="control" type="Control" unique_id=819756779]
 layout_mode = 3
 anchors_preset = 15
@@ -99,7 +112,7 @@ color = Color(0, 0, 0, 1)
 libraries/ = SubResource("AnimationLibrary_mlp16")
 
 [node name="animComponent" type="Node" parent="." unique_id=1347905775 node_paths=PackedStringArray("anim_player", "top_bar", "bottom_bar")]
-script = ExtResource("1_rr61f")
+script = SubResource("GDScript_rr61f")
 anim_player = NodePath("../AnimationPlayer")
 top_bar = NodePath("../top_bar")
 bottom_bar = NodePath("../bottom_bar")
