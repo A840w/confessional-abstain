@@ -1,0 +1,7 @@
+[gd_resource type="LabelSettings" format=3 uid="uid://bhyquha3uxf0f"]
+
+[ext_resource type="FontFile" uid="uid://cwhvxw2ognjxl" path="res://assets/resources/fonts/Poppins/Poppins-Regular.ttf" id="1_8tysx"]
+
+[resource]
+font = ExtResource("1_8tysx")
+font_size = 21

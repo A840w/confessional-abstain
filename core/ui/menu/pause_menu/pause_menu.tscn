@@ -1,0 +1,641 @@
+[gd_scene format=3 uid="uid://bwvqarmoue6t7"]
+
+[ext_resource type="Theme" uid="uid://dy1i0al7mwpaf" path="res://core/ui/themes/caligo.tres" id="1_je6nx"]
+[ext_resource type="Gradient" uid="uid://cbkjm4dd80a2p" path="res://core/resources/new_gradient.tres" id="2_8n3x7"]
+[ext_resource type="FontFile" uid="uid://csh3fuh51qf7o" path="res://assets/resources/fonts/Poppins/Poppins-Bold.ttf" id="2_l7asd"]
+[ext_resource type="Texture2D" uid="uid://dhhlicpya1cc2" path="res://assets/graphics/misc/mouse-scroll.svg" id="3_l7asd"]
+[ext_resource type="FontFile" uid="uid://cwhvxw2ognjxl" path="res://assets/resources/fonts/Poppins/Poppins-Regular.ttf" id="4_xbbr7"]
+[ext_resource type="LabelSettings" uid="uid://cijltxjl7p0yl" path="res://core/ui/themes/label_settings/minor_label settings.tres" id="5_gkgdl"]
+[ext_resource type="Texture2D" uid="uid://d2cxyxjlivank" path="res://assets/graphics/misc/coverart.png" id="5_ldsio"]
+[ext_resource type="Shader" uid="uid://dkce3af82vjsi" path="res://core/ui/res/gradient_visual_shader.tres" id="6_8n3x7"]
+[ext_resource type="Texture2D" uid="uid://cvjks6pv8ed41" path="res://assets/graphics/misc/enter.svg" id="9_gkgdl"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_cu5s4"]
+gradient = ExtResource("2_8n3x7")
+fill = 1
+fill_from = Vector2(1, 0)
+fill_to = Vector2(0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_da3ep"]
+font = ExtResource("2_l7asd")
+font_size = 32
+
+[sub_resource type="LabelSettings" id="LabelSettings_l7asd"]
+font = ExtResource("4_xbbr7")
+font_size = 23
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pi53i"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.68235296, 0.68235296, 0.68235296, 0.22352941)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+expand_margin_left = 3.0
+expand_margin_right = 3.0
+expand_margin_bottom = 3.0
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_bllm5"]
+gradient = ExtResource("2_8n3x7")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bind3"]
+shader = ExtResource("6_8n3x7")
+shader_parameter/fade_intensity = 33.225
+shader_parameter/flag = SubResource("GradientTexture2D_bllm5")
+shader_parameter/fade_start = 0.045
+shader_parameter/fade_start2 = 0.23
+
+[sub_resource type="LabelSettings" id="LabelSettings_r1g7v"]
+font = ExtResource("2_l7asd")
+font_size = 21
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
+[node name="PauseMenu" type="Control" unique_id=958622435]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_je6nx")
+
+[node name="ColorRect" type="TextureRect" parent="." unique_id=482912647]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_cu5s4")
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=1744384798]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.043137256, 0.043137256, 0.043137256, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="SideScrollerMainButtons" type="ScrollContainer" parent="." unique_id=1430958719]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.055132486
+anchor_top = 0.09518519
+anchor_right = 0.5625
+anchor_bottom = 0.12964354
+offset_left = -1.5103683
+offset_right = -1.5109863
+grow_vertical = 2
+horizontal_scroll_mode = 3
+vertical_scroll_mode = 0
+scroll_hint_mode = 5
+tile_scroll_hint = true
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer" type="HBoxContainer" parent="SideScrollerMainButtons" unique_id=27055443]
+layout_mode = 2
+theme_override_constants/separation = 13
+
+[node name="Controls" type="Button" parent="SideScrollerMainButtons/VBoxContainer" unique_id=1600685244]
+layout_mode = 2
+toggle_mode = true
+text = "CONTROLS"
+
+[node name="Display" type="Button" parent="SideScrollerMainButtons/VBoxContainer" unique_id=200651322]
+layout_mode = 2
+text = "DISPLAY
+"
+
+[node name="Camera" type="Button" parent="SideScrollerMainButtons/VBoxContainer" unique_id=1776669337]
+layout_mode = 2
+text = "CAMERA
+"
+
+[node name="GamePlay" type="Button" parent="SideScrollerMainButtons/VBoxContainer" unique_id=887506554]
+layout_mode = 2
+text = "GAMEPLAY
+"
+
+[node name="Ui" type="Button" parent="SideScrollerMainButtons/VBoxContainer" unique_id=37134934]
+layout_mode = 2
+text = "UI"
+
+[node name="audio" type="Button" parent="SideScrollerMainButtons/VBoxContainer" unique_id=1677030245]
+layout_mode = 2
+text = "AUDIO
+"
+
+[node name="Account" type="Button" parent="SideScrollerMainButtons/VBoxContainer" unique_id=1657396258]
+layout_mode = 2
+text = "ACCOUNT"
+
+[node name="audio3" type="Button" parent="SideScrollerMainButtons/VBoxContainer" unique_id=543612161]
+layout_mode = 2
+text = "AUDIO
+"
+
+[node name="audio4" type="Button" parent="SideScrollerMainButtons/VBoxContainer" unique_id=702399320]
+layout_mode = 2
+text = "AUDIO
+"
+
+[node name="audio5" type="Button" parent="SideScrollerMainButtons/VBoxContainer" unique_id=547043306]
+layout_mode = 2
+text = "AUDIO
+"
+
+[node name="audio6" type="Button" parent="SideScrollerMainButtons/VBoxContainer" unique_id=1672303958]
+layout_mode = 2
+text = "AUDIO
+"
+
+[node name="audio7" type="Button" parent="SideScrollerMainButtons/VBoxContainer" unique_id=486249186]
+layout_mode = 2
+text = "AUDIO
+"
+
+[node name="Label" type="Label" parent="." unique_id=27985050]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.001
+anchor_top = 0.013
+anchor_right = 0.001
+anchor_bottom = 0.013
+offset_left = 13.08
+offset_top = 27.96
+offset_right = 165.08
+offset_bottom = 73.96
+text = "SETTINGS"
+label_settings = SubResource("LabelSettings_da3ep")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1973549758]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.030257814
+anchor_top = 0.08981481
+anchor_right = 0.05629948
+anchor_bottom = 0.13425925
+offset_left = -0.09500122
+offset_right = -0.09500122
+texture = ExtResource("3_l7asd")
+expand_mode = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="ScrollContainer2" type="ScrollContainer" parent="." unique_id=1909769125]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.011979166
+anchor_top = 0.19722222
+anchor_right = 0.503125
+anchor_bottom = 0.77962965
+horizontal_scroll_mode = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="WindowRightt" type="VBoxContainer" parent="ScrollContainer2" unique_id=1136945754]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="VisualEffectsContainer" type="VBoxContainer" parent="ScrollContainer2/WindowRightt" unique_id=335313351]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="VisualEffects" type="Label" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer" unique_id=1248125045]
+layout_mode = 2
+text = "VISUAL EFFECTS"
+label_settings = SubResource("LabelSettings_da3ep")
+
+[node name="Control" type="Control" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer" unique_id=1867061262]
+layout_mode = 2
+
+[node name="PlayerStatusEffectIntensity" type="MarginContainer" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer" unique_id=1844391425]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+
+[node name="PlayerStatusEffectIntensity" type="HBoxContainer" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer/PlayerStatusEffectIntensity" unique_id=185629847]
+layout_mode = 2
+
+[node name="VisualEffects2" type="Label" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer/PlayerStatusEffectIntensity/PlayerStatusEffectIntensity" unique_id=511016089]
+layout_mode = 2
+text = "Player Status Effect Intensity"
+label_settings = ExtResource("5_gkgdl")
+
+[node name="MarginContainer" type="Control" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer/PlayerStatusEffectIntensity/PlayerStatusEffectIntensity" unique_id=1743714848]
+custom_minimum_size = Vector2(580, 0)
+layout_mode = 2
+
+[node name="HSlider" type="HSlider" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer/PlayerStatusEffectIntensity/PlayerStatusEffectIntensity/MarginContainer" unique_id=952436228]
+layout_mode = 0
+offset_left = 397.0
+offset_top = 9.0
+offset_right = 580.0
+offset_bottom = 25.0
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 4.0
+tick_count = 1
+ticks_on_borders = true
+
+[node name="HSeparator" type="HSeparator" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer" unique_id=782834393]
+layout_mode = 2
+
+[node name="HitEffectInenesity" type="MarginContainer" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer" unique_id=476320635]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+
+[node name="HitEffectIntensity" type="HBoxContainer" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer/HitEffectInenesity" unique_id=1272831912]
+layout_mode = 2
+
+[node name="VisualEffects2" type="Label" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer/HitEffectInenesity/HitEffectIntensity" unique_id=1011493136]
+layout_mode = 2
+text = "Hit Effect Intensity"
+label_settings = SubResource("LabelSettings_l7asd")
+
+[node name="MarginContainer2" type="MarginContainer" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer/HitEffectInenesity/HitEffectIntensity" unique_id=1622367265]
+custom_minimum_size = Vector2(698.315, 0)
+layout_mode = 2
+theme_override_constants/margin_left = 516
+
+[node name="HSlider" type="HSlider" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer/HitEffectInenesity/HitEffectIntensity/MarginContainer2" unique_id=1061494277]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 4.0
+tick_count = 1
+ticks_on_borders = true
+
+[node name="HSeparator2" type="HSeparator" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer" unique_id=1155857707]
+layout_mode = 2
+
+[node name="MotionBlurStrength" type="HBoxContainer" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer" unique_id=606817880]
+layout_mode = 2
+
+[node name="VisualEffects2" type="Label" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer/MotionBlurStrength" unique_id=1311924770]
+layout_mode = 2
+text = "Motion Blur Strength"
+label_settings = SubResource("LabelSettings_l7asd")
+
+[node name="MarginContainer2" type="MarginContainer" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer/MotionBlurStrength" unique_id=241659813]
+custom_minimum_size = Vector2(645.91, 0)
+layout_mode = 2
+theme_override_constants/margin_left = 491
+
+[node name="HSlider" type="HSlider" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer/MotionBlurStrength/MarginContainer2" unique_id=1131968040]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 4.0
+tick_count = 1
+ticks_on_borders = true
+
+[node name="MarginContainer" type="MarginContainer" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer/MotionBlurStrength" unique_id=979717735]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+
+[node name="VisualEffects3" type="Label" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer/MotionBlurStrength/MarginContainer" unique_id=1694938481]
+layout_mode = 2
+text = "3"
+label_settings = SubResource("LabelSettings_l7asd")
+
+[node name="HSeparator3" type="HSeparator" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer" unique_id=1595593550]
+layout_mode = 2
+
+[node name="Dismemberment" type="HBoxContainer" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer" unique_id=1574284661]
+layout_mode = 2
+
+[node name="CheckButton" type="CheckButton" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer/Dismemberment" unique_id=1551495586]
+layout_mode = 2
+theme_override_constants/h_separation = 0
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pi53i")
+text = "DISMEMBERMENT                                                                                                                 "
+
+[node name="VisualEffects2" type="Label" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer/Dismemberment" unique_id=83975490]
+visible = false
+layout_mode = 2
+text = "Dismemberment"
+label_settings = SubResource("LabelSettings_l7asd")
+
+[node name="MarginContainer2" type="MarginContainer" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer/Dismemberment" unique_id=815289793]
+visible = false
+custom_minimum_size = Vector2(669.825, 0)
+layout_mode = 2
+theme_override_constants/margin_left = 491
+
+[node name="HSeparator4" type="HSeparator" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer" unique_id=483154739]
+layout_mode = 2
+
+[node name="VisualEffectsContainer2" type="VBoxContainer" parent="ScrollContainer2/WindowRightt" unique_id=819183703]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="VisualEffects" type="Label" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer2" unique_id=821497189]
+layout_mode = 2
+text = "VISUAL EFFECTS"
+label_settings = SubResource("LabelSettings_da3ep")
+
+[node name="PlayerStatusEffectIntensity" type="HBoxContainer" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer2" unique_id=1698283898]
+layout_mode = 2
+
+[node name="VisualEffects2" type="Label" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer2/PlayerStatusEffectIntensity" unique_id=582011428]
+layout_mode = 2
+text = "Player Status Effect Intensity"
+label_settings = SubResource("LabelSettings_l7asd")
+
+[node name="MarginContainer" type="Control" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer2/PlayerStatusEffectIntensity" unique_id=1107405366]
+custom_minimum_size = Vector2(580, 0)
+layout_mode = 2
+
+[node name="HSlider" type="HSlider" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer2/PlayerStatusEffectIntensity/MarginContainer" unique_id=476886079]
+layout_mode = 0
+offset_left = 397.0
+offset_top = 9.0
+offset_right = 580.0
+offset_bottom = 25.0
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 4.0
+tick_count = 1
+ticks_on_borders = true
+
+[node name="HSeparator" type="HSeparator" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer2" unique_id=1738097015]
+layout_mode = 2
+
+[node name="HitEffectIntensity" type="HBoxContainer" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer2" unique_id=1858742052]
+layout_mode = 2
+
+[node name="VisualEffects2" type="Label" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer2/HitEffectIntensity" unique_id=99276358]
+layout_mode = 2
+text = "Hit Effect Intensity"
+label_settings = SubResource("LabelSettings_l7asd")
+
+[node name="MarginContainer2" type="MarginContainer" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer2/HitEffectIntensity" unique_id=1912400821]
+custom_minimum_size = Vector2(698.315, 0)
+layout_mode = 2
+theme_override_constants/margin_left = 516
+
+[node name="HSlider" type="HSlider" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer2/HitEffectIntensity/MarginContainer2" unique_id=1501050754]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 4.0
+tick_count = 1
+ticks_on_borders = true
+
+[node name="HSeparator2" type="HSeparator" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer2" unique_id=811477850]
+layout_mode = 2
+
+[node name="MotionBlurStrength" type="HBoxContainer" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer2" unique_id=2127088784]
+layout_mode = 2
+
+[node name="VisualEffects2" type="Label" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer2/MotionBlurStrength" unique_id=624137410]
+layout_mode = 2
+text = "Motion Blur Strength"
+label_settings = SubResource("LabelSettings_l7asd")
+
+[node name="MarginContainer2" type="MarginContainer" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer2/MotionBlurStrength" unique_id=1922135239]
+custom_minimum_size = Vector2(669.825, 0)
+layout_mode = 2
+theme_override_constants/margin_left = 491
+
+[node name="HSlider" type="HSlider" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer2/MotionBlurStrength/MarginContainer2" unique_id=1741193339]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 4.0
+tick_count = 1
+ticks_on_borders = true
+
+[node name="HSeparator3" type="HSeparator" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer2" unique_id=1497915351]
+layout_mode = 2
+
+[node name="Dismemberment" type="HBoxContainer" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer2" unique_id=2068965645]
+layout_mode = 2
+
+[node name="CheckButton" type="CheckButton" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer2/Dismemberment" unique_id=612251907]
+layout_mode = 2
+text = "DISMEMBERMENT                                                                                                                 "
+
+[node name="VisualEffects2" type="Label" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer2/Dismemberment" unique_id=1389268889]
+visible = false
+layout_mode = 2
+text = "Dismemberment"
+label_settings = SubResource("LabelSettings_l7asd")
+
+[node name="MarginContainer2" type="MarginContainer" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer2/Dismemberment" unique_id=679491325]
+visible = false
+custom_minimum_size = Vector2(669.825, 0)
+layout_mode = 2
+theme_override_constants/margin_left = 491
+
+[node name="HSeparator4" type="HSeparator" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer2" unique_id=881609629]
+layout_mode = 2
+
+[node name="VisualEffectsContainer3" type="VBoxContainer" parent="ScrollContainer2/WindowRightt" unique_id=1710974773]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="VisualEffects" type="Label" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer3" unique_id=455182270]
+layout_mode = 2
+text = "VISUAL EFFECTS"
+label_settings = SubResource("LabelSettings_da3ep")
+
+[node name="PlayerStatusEffectIntensity" type="HBoxContainer" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer3" unique_id=968325072]
+layout_mode = 2
+
+[node name="VisualEffects2" type="Label" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer3/PlayerStatusEffectIntensity" unique_id=919401699]
+layout_mode = 2
+text = "Player Status Effect Intensity"
+label_settings = SubResource("LabelSettings_l7asd")
+
+[node name="MarginContainer" type="Control" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer3/PlayerStatusEffectIntensity" unique_id=1802158811]
+custom_minimum_size = Vector2(580, 0)
+layout_mode = 2
+
+[node name="HSlider" type="HSlider" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer3/PlayerStatusEffectIntensity/MarginContainer" unique_id=1891252734]
+layout_mode = 0
+offset_left = 397.0
+offset_top = 9.0
+offset_right = 580.0
+offset_bottom = 25.0
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 4.0
+tick_count = 1
+ticks_on_borders = true
+
+[node name="HSeparator" type="HSeparator" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer3" unique_id=780088984]
+layout_mode = 2
+
+[node name="HitEffectIntensity" type="HBoxContainer" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer3" unique_id=527245638]
+layout_mode = 2
+
+[node name="VisualEffects2" type="Label" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer3/HitEffectIntensity" unique_id=450922877]
+layout_mode = 2
+text = "Hit Effect Intensity"
+label_settings = SubResource("LabelSettings_l7asd")
+
+[node name="MarginContainer2" type="MarginContainer" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer3/HitEffectIntensity" unique_id=1688965728]
+custom_minimum_size = Vector2(698.315, 0)
+layout_mode = 2
+theme_override_constants/margin_left = 516
+
+[node name="HSlider" type="HSlider" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer3/HitEffectIntensity/MarginContainer2" unique_id=1833819545]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 4.0
+tick_count = 1
+ticks_on_borders = true
+
+[node name="HSeparator2" type="HSeparator" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer3" unique_id=331790973]
+layout_mode = 2
+
+[node name="MotionBlurStrength" type="HBoxContainer" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer3" unique_id=372318745]
+layout_mode = 2
+
+[node name="VisualEffects2" type="Label" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer3/MotionBlurStrength" unique_id=1091882093]
+layout_mode = 2
+text = "Motion Blur Strength"
+label_settings = SubResource("LabelSettings_l7asd")
+
+[node name="MarginContainer2" type="MarginContainer" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer3/MotionBlurStrength" unique_id=1196433379]
+custom_minimum_size = Vector2(669.825, 0)
+layout_mode = 2
+theme_override_constants/margin_left = 491
+
+[node name="HSlider" type="HSlider" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer3/MotionBlurStrength/MarginContainer2" unique_id=1147693567]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 4.0
+tick_count = 1
+ticks_on_borders = true
+
+[node name="HSeparator3" type="HSeparator" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer3" unique_id=513101566]
+layout_mode = 2
+
+[node name="Dismemberment" type="HBoxContainer" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer3" unique_id=761033236]
+layout_mode = 2
+
+[node name="CheckButton" type="CheckButton" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer3/Dismemberment" unique_id=1787130287]
+layout_mode = 2
+text = "DISMEMBERMENT                                                                                                                 "
+
+[node name="VisualEffects2" type="Label" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer3/Dismemberment" unique_id=1242195755]
+visible = false
+layout_mode = 2
+text = "Dismemberment"
+label_settings = SubResource("LabelSettings_l7asd")
+
+[node name="MarginContainer2" type="MarginContainer" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer3/Dismemberment" unique_id=1710860417]
+visible = false
+custom_minimum_size = Vector2(669.825, 0)
+layout_mode = 2
+theme_override_constants/margin_left = 491
+
+[node name="HSeparator4" type="HSeparator" parent="ScrollContainer2/WindowRightt/VisualEffectsContainer3" unique_id=753045935]
+layout_mode = 2
+
+[node name="Label3" type="Label" parent="ScrollContainer2/WindowRightt" unique_id=27454135]
+layout_mode = 2
+text = "SETTINGS"
+label_settings = SubResource("LabelSettings_da3ep")
+
+[node name="Label4" type="Label" parent="ScrollContainer2/WindowRightt" unique_id=865927515]
+layout_mode = 2
+text = "SETTINGS"
+label_settings = SubResource("LabelSettings_da3ep")
+
+[node name="Label5" type="Label" parent="ScrollContainer2/WindowRightt" unique_id=1704850350]
+visible = false
+layout_mode = 2
+text = "SETTINGS"
+label_settings = SubResource("LabelSettings_da3ep")
+
+[node name="Label6" type="Label" parent="ScrollContainer2/WindowRightt" unique_id=1833545333]
+layout_mode = 2
+text = "SETTINGS"
+label_settings = SubResource("LabelSettings_da3ep")
+
+[node name="Label7" type="Label" parent="ScrollContainer2/WindowRightt" unique_id=881620320]
+layout_mode = 2
+text = "SETTINGS"
+label_settings = SubResource("LabelSettings_da3ep")
+
+[node name="Label8" type="Label" parent="ScrollContainer2/WindowRightt" unique_id=69089009]
+layout_mode = 2
+text = "SETTINGS"
+label_settings = SubResource("LabelSettings_da3ep")
+
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=752222592]
+material = SubResource("ShaderMaterial_bind3")
+layout_mode = 0
+offset_left = 1234.0
+offset_top = 161.99994
+offset_right = 2173.6821
+offset_bottom = 1088.0215
+rotation = 0.11519173
+texture = ExtResource("5_ldsio")
+expand_mode = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1408926190]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.703125
+anchor_top = 0.2074074
+anchor_right = 1.0
+anchor_bottom = 0.79814816
+grow_horizontal = 0
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer" unique_id=578767247]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Label2" type="Label" parent="ScrollContainer/VBoxContainer" unique_id=284054209]
+layout_mode = 2
+text = "MOTION BLUR STRENGTH"
+label_settings = SubResource("LabelSettings_da3ep")
+
+[node name="HSeparator" type="HSeparator" parent="ScrollContainer/VBoxContainer" unique_id=256526652]
+layout_mode = 2
+
+[node name="Label3" type="RichTextLabel" parent="ScrollContainer/VBoxContainer" unique_id=1891462185]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("4_xbbr7")
+theme_override_font_sizes/normal_font_size = 20
+resource_access_flags = 0
+bbcode_enabled = true
+text = "The intensity of motion blur effects when moving your [b]character[/b] or the [b]camera[/b]"
+fit_content = true
+autowrap_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="ScrollContainer/VBoxContainer" unique_id=1624741863]
+layout_mode = 2
+
+[node name="Enter" type="Sprite2D" parent="." unique_id=417384732]
+position = Vector2(1827, 1045.0001)
+scale = Vector2(0.6640631, 0.6640631)
+texture = ExtResource("9_gkgdl")
+
+[node name="Label2" type="Label" parent="." unique_id=708370532]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.87916666
+anchor_top = 0.9537037
+anchor_right = 0.9359375
+anchor_bottom = 0.9824074
+text = "CONTINUE"
+label_settings = SubResource("LabelSettings_r1g7v")
+metadata/_edit_use_anchors_ = true
